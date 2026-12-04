@@ -1,0 +1,23 @@
+{
+  "name": "Auto Build on Source Change",
+  "description": "Runs 'npm run build' whenever a source file under src/ or public/ is saved. Keeps the dist/ output in sync with the latest code during development.",
+  "trigger": {
+    "event": "file:save",
+    "patterns": [
+      "src/**/*.{js,jsx,ts,tsx,css}",
+      "public/**/*",
+      "index.html",
+      "tailwind.config.js",
+      "vite.config.js"
+    ]
+  },
+  "action": {
+    "command": "npm run build",
+    "cwd": "${workspaceRoot}",
+    "timeout": 60000
+  },
+  "options": {
+    "runInBackground": true,
+    "showOutput": "on-error"
+  }
+}
